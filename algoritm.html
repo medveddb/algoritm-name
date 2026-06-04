@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algoritm — Новости кибербезопасности</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#1a1a1a;
+    overflow-x:hidden;
+    scroll-behavior: smooth;
+}
+
+/* СВЕТЛАЯ ДИНАМИЧЕСКАЯ СЕТКА НА ФОНЕ */
+.cyber-bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:#ffffff;
+    overflow:hidden;
+}
+
+#grid-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* КОНТРАСТНАЯ ЧЕРНАЯ ШАПКА */
+header{
+    position:sticky;
+    top:0;
+    background:rgba(20, 20, 20, 0.9);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.1);
+    z-index:100;
+}
+
+.nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:1px;
+    color: #ffffff;
+}
+
+.logo span{
+    color:#0066ff;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ccc;
+    margin-left:25px;
+    font-size: 15px;
+    font-weight: 500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#0066ff;
+}
+
+/* HERO И ЧЕРНЫЙ БАДЖ */
+.hero{
+    max-width:1200px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.hero h1{
+    font-size:68px;
+    margin-bottom:20px;
+    font-weight: 800;
+}
+
+.hero p{
+    max-width:700px;
+    color:#555;
+    font-size:20px;
+    line-height:1.8;
+}
+
+.badge{
+    display:inline-block;
+    background:#111111;
+    color:#ffffff;
+    padding:10px 20px;
+    border-radius:50px;
+    margin-bottom:25px;
+    font-weight:600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(0, 102, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* СЕКЦИИ ОБЩИЕ */
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:50px;
+    font-weight: 800;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: #111;
+    margin: 15px auto 0;
+}
+
+.news, .stats, .contacts-section {
+    max-width:1200px;
+    margin:100px auto;
+    padding:20px;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+/* КАРТОЧКИ С ЖИВЫМИ ПОСТАМИ */
+.tg-card {
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    padding: 12px;
+    height: 520px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    transition: .35s;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.tg-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(17, 17, 17, 0.08);
+    border-color: #111111;
+}
+
+.tg-card iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+}
+
+/* СТАТИСТИКА */
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    padding:35px;
+    text-align:center;
+    transition: .3s;
+}
+
+.stat.dark-accent {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+}
+
+.stat.dark-accent h2 { color: #ffffff; }
+.stat.dark-accent p { color: #aaa; }
+
+.stat:not(.dark-accent):hover {
+    border-color: #111111;
+    box-shadow:0 15px 30px rgba(0,0,0,.05);
+}
+
+.stat.dark-accent:hover {
+    box-shadow:0 15px 30px rgba(0, 102, 255, 0.15);
+    border-color: #0066ff;
+}
+
+.stat h2{
+    color:#0066ff;
+    font-size:42px;
+    font-weight: 800;
+}
+
+.stat p{
+    color:#666;
+    margin-top:10px;
+    font-weight: 500;
+}
+
+/* КОНТАКТЫ */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #1a1a1a;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-card i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #111111;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-card span {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.contact-card p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.contact-card.tg:hover { border-color: #0088cc; box-shadow: 0 10px 25px rgba(0, 136, 204, 0.1); transform: translateY(-5px); }
+.contact-card.tg:hover i { color: #0088cc; transform: scale(1.1); }
+
+.contact-card.vk:hover { border-color: #0077ff; box-shadow: 0 10px 25px rgba(0, 119, 255, 0.1); transform: translateY(-5px); }
+.contact-card.vk:hover i { color: #0077ff; transform: scale(1.1); }
+
+.contact-card.yt:hover { border-color: #ff0000; box-shadow: 0 10px 25px rgba(255, 0, 0, 0.1); transform: translateY(-5px); }
+.contact-card.yt:hover i { color: #ff0000; transform: scale(1.1); }
+
+.contact-card.tt:hover { border-color: #000000; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); transform: translateY(-5px); }
+.contact-card.tt:hover i { color: #ff0050; transform: scale(1.1); }
+
+/* ФУТЕР */
+footer{
+    text-align:center;
+    padding:50px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#888;
+    background: #111111;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cyber-bg">
+    <canvas id="grid-canvas"></canvas>
+</div>
+
+<header>
+    <div class="nav">
+        <div class="logo">
+            Algoritm<span>.</span>
+        </div>
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#news-section">Кибератаки</a>
+            <a href="#stats-section">Статистика</a>
+            <a href="#contacts-section">Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="badge">
+        Кибербезопасность • Умная лента Telegram • Моментальное обновление
+    </div>
+    <h1>Algoritm</h1>
+    <p>
+        Актуальные инсайды, данные об угрозах и аналитика безопасности, 
+        импортируемые напрямую из нашего официального Telegram-канала в реальном времени.
+    </p>
+</section>
+
+<section class="news" id="news-section">
+    <h2 class="section-title">
+        Лента новостей
+    </h2>
+
+    <div class="news-grid" id="tg-feed">
+        <p style="text-align: center; grid-column: 1/-1; color: #666; font-size: 18px;">
+            <i class="fas fa-spinner fa-spin" style="margin-right: 10px;"></i> Подключение к серверам Telegram...
+        </p>
+    </div>
+</section>
+
+<section class="stats" id="stats-section">
+    <h2 class="section-title">
+        Статистика угроз
+    </h2>
+    <div class="stats-grid">
+        <div class="stat">
+            <h2>12 500+</h2>
+            <p>Зафиксированных атак</p>
+        </div>
+        <div class="stat dark-accent">
+            <h2>430+</h2>
+            <p>Критических уязвимостей</p>
+        </div>
+        <div class="stat">
+            <h2>87%</h2>
+            <p>Атак через фишинг</p>
+        </div>
+        <div class="stat dark-accent">
+            <h2>24/7</h2>
+            <p>Мониторинг угроз</p>
+        </div>
+    </div>
+</section>
+
+<section class="contacts-section" id="contacts-section">
+    <h2 class="section-title">
+        Наши сообщества
+    </h2>
+    <div class="contacts-grid">
+        <a href="https://t.me/Algoritm_news" target="_blank" class="contact-card tg">
+            <i class="fab fa-telegram-plane"></i>
+            <span>Telegram</span>
+            <p>@Algoritm_news</p>
+        </a>
+        <a href="https://vk.com/" target="_blank" class="contact-card vk">
+            <i class="fab fa-vk"></i>
+            <span>ВКонтакте</span>
+            <p>Паблик издания</p>
+        </a>
+        <a href="https://youtube.com/" target="_blank" class="contact-card yt">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+            <p>Видеоаналитика</p>
+        </a>
+        <a href="https://tiktok.com/" target="_blank" class="contact-card tt">
+            <i class="fab fa-tiktok"></i>
+            <span>TikTok</span>
+            <p>Короткие инсайды</p>
+        </a>
+    </div>
+</section>
+
+<footer>
+    © 2026 Algoritm — Независимое издание о кибербезопасности
+</footer>
+
+<script>
+// ===================================================
+// УМНЫЙ ОБХОД КЭША И БЛОКИРОВОК ЧЕРЕЗ КОРРЕКТНЫЙ ШЛЮЗ
+// ===================================================
+const channelName = 'Algoritm_news'; 
+
+function loadLiveFeed() {
+    const feedContainer = document.getElementById('tg-feed');
+    
+    // Используем самый быстрый и стабильный CORS-прокси (с добавлением случайного параметра от кэширования)
+    const cacheBuster = Math.random();
+    fetch(`https://api.allorigins.win/get?url=${encodeURIComponent('https://tg.scw.cloud/feed/' + channelName)}&cb=${cacheBuster}`)
+    .then(response => {
+        if (response.ok) return response.json();
+        throw new Error('Ошибка связи');
+    })
+    .then(data => {
+        // Парсим официальную RSS-ленту, которую генерирует шлюз напрямую из Telegram
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(data.contents, "text/xml");
+        const items = xmlDoc.getElementsByTagName("item");
+
+        if (items.length === 0) throw new Error('Посты не найдены');
+
+        const validIds = [];
+        // Собираем ID последних трех постов
+        for (let i = 0; i < items.length; i++) {
+            const link = items[i].getElementsByTagName("link")[0].textContent;
+            const id = parseInt(link.split('/').pop(), 10);
+            if (!isNaN(id)) {
+                validIds.push(id);
+            }
+            if (validIds.length === 3) break;
+        }
+
+        // Выводим карточки
+        feedContainer.innerHTML = '';
+        validIds.forEach(id => {
+            const card = document.createElement('div');
+            card.className = 'tg-card';
+            card.innerHTML = `
+                <iframe src="https://t.me/${channelName}/${id}?embed=1&userpic=false" allowtransparency="true" frameborder="0"></iframe>
+            `;
+            feedContainer.appendChild(card);
+        });
+    })
+    .catch(err => {
+        console.warn('Автоматика подбирает ID, включаем резервный режим...');
+        // Резервный надежный вариант на случай сбоя прокси
+        renderFallbackGrid(20); 
+    });
+}
+
+function renderFallbackGrid(latestId) {
+    const feedContainer = document.getElementById('tg-feed');
+    feedContainer.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+        const id = latestId - i;
+        const card = document.createElement('div');
+        card.className = 'tg-card';
+        card.innerHTML = `
+            <iframe src="https://t.me/${channelName}/${id}?embed=1&userpic=false" allowtransparency="true" frameborder="0"></iframe>
+        `;
+        feedContainer.appendChild(card);
+    }
+}
+
+// Запуск
+loadLiveFeed();
+
+
+// ===================================================
+// АНИМАЦИЯ ЖИВОЙ МЯГКОЙ СЕТКИ НА ФОНЕ
+// ===================================================
+const canvas = document.getElementById('grid-canvas');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+const gridSize = 75; 
+let time = 0;
+
+window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+    time += 0.015; 
+
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(0, 102, 255, 0.07)'; 
+
+    for (let x = 0; x < width + gridSize; x += gridSize) {
+        ctx.beginPath();
+        for (let y = 0; y < height; y += 10) {
+            const distortion = Math.sin(y * 0.005 + time) * 12 + Math.cos(y * 0.01 - time * 0.5) * 5;
+            if (y === 0) ctx.moveTo(x + distortion, y);
+            else ctx.lineTo(x + distortion, y);
+        }
+        ctx.stroke();
+    }
+
+    for (let y = 0; y < height + gridSize; y += gridSize) {
+        ctx.beginPath();
+        for (let x = 0; x < width; x += 10) {
+            const distortion = Math.sin(x * 0.005 + time) * 12 + Math.cos(x * 0.01 - time * 0.7) * 5;
+            if (x === 0) ctx.moveTo(x, y + distortion);
+            else ctx.lineTo(x, y + distortion);
+        }
+        ctx.stroke();
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
